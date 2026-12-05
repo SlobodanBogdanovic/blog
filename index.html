@@ -12,9 +12,10 @@ layout: none
     <section class="wrap hero">
       <p class="eyebrow eyebrow--on-band">Quality &amp; Delivery Lead</p>
       <h1 class="hero__title">Writing about software quality and engineering.</h1>
+      <p class="hero__intro">I help engineering teams ship reliably: test strategy, release delivery, and coordination across teams.</p>
       <p class="hero__actions">
         <a class="button button--light" href="https://www.linkedin.com/in/bogdanovics">Connect on LinkedIn</a>
-        <a class="button button--outline" href="{{ '/feed.xml' | prepend: site.baseurl }}">Subscribe via RSS</a>
+        <a class="button button--outline" href="mailto:{{ site.author.email }}">Send me an email</a>
       </p>
     </section>
   </div>
@@ -27,7 +28,7 @@ layout: none
       <p class="eyebrow" id="latest-label">Latest article</p>
       <article class="feature">
         <div class="feature__main">
-          <p class="eyebrow eyebrow--accent">{{ latest.categories | first }} · {% include reading-time.html html=latest.content %}</p>
+          <p class="eyebrow eyebrow--accent">{{ latest.categories | first }}</p>
           <h2 class="feature__title"><a href="{{ latest_url }}">{{ latest.title }}</a></h2>
           {% if latest.excerpt %}<p class="feature__deck">{{ latest.excerpt | strip_html | strip }}</p>{% endif %}
           <p class="meta"><time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%-d %B %Y" }}</time></p>
@@ -61,12 +62,17 @@ layout: none
           <p class="eyebrow eyebrow--accent">{{ post.categories | first }}</p>
           <h3 class="card__title"><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a></h3>
           {% if post.excerpt %}<p class="card__deck">{{ post.excerpt | strip_html | strip }}</p>{% endif %}
-          <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time> · {% include reading-time.html html=post.content %}</p>
+          <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></p>
         </li>
         {% endfor %}
       </ol>
     </section>
     {% endif %}
+
+    <section class="work" aria-labelledby="work-label">
+      <h2 class="section-title" id="work-label">Work with me</h2>
+      <p>I am open to consulting on test strategy and release delivery, alongside my job. It is the same work I write about here. Email me at <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>.</p>
+    </section>
   </main>
 
   {% include site-footer.html %}

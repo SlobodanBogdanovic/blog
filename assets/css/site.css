@@ -271,6 +271,11 @@ a:hover {
   letter-spacing: -0.022em;
 }
 
+.hero__intro {
+  max-width: 42.5rem;
+  margin: 1rem 0 0;
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -455,7 +460,8 @@ a:hover {
   text-decoration: underline;
 }
 
-.more {
+.more,
+.work {
   margin-top: 2.75rem;
 }
 
@@ -473,6 +479,12 @@ a:hover {
   font-size: 1.375rem;
   font-weight: 600;
   letter-spacing: -0.015em;
+}
+
+.work p {
+  max-width: 42.5rem;
+  margin: 0.6rem 0 0;
+  overflow-wrap: anywhere;
 }
 
 .topics,
