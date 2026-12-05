@@ -1,10 +1,17 @@
+{%- assign lang = include.locale | default: page.lang | default: "en" -%}
+{%- assign ui = site.data.i18n.ui[lang] -%}
+{%- assign locale = site.data.i18n.locales | where: "lang", lang | first -%}
+{%- assign home_path = locale.home -%}
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="{{ '/' | prepend: site.baseurl }}"><span class="monogram" aria-hidden="true">SB</span><span>Slobodan Bogdanović</span></a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="{{ '/' | prepend: site.baseurl }}"{% if include.current == "articles" %} aria-current="page"{% endif %}>Articles</a>
-      <a href="https://www.linkedin.com/in/bogdanovics">LinkedIn</a>
-      <a href="https://github.com/SlobodanBogdanovic">GitHub</a>
-    </nav>
+    <a class="brand" href="{{ home_path | prepend: site.baseurl }}"><span class="monogram" aria-hidden="true">{{ ui.monogram }}</span><span>{{ ui.author | escape }}</span></a>
+    <div class="site-header__tools">
+      <nav class="site-nav" aria-label="{{ ui.main_nav | escape }}">
+        <a href="{{ home_path | prepend: site.baseurl }}"{% if include.current == "articles" %} aria-current="page"{% endif %}>{{ ui.articles }}</a>
+        <a href="https://www.linkedin.com/in/bogdanovics">LinkedIn</a>
+        <a href="https://github.com/SlobodanBogdanovic">GitHub</a>
+      </nav>
+      {%- include language-switcher.html current=lang -%}
+    </div>
   </div>
 </header>

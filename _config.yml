@@ -30,6 +30,11 @@ markdown: kramdown
 highlighter: rouge
 permalink: /:year/:month/:day/:title/
 
+# Translated articles live in _translations and keep English posts in site.posts.
+collections:
+  translations:
+    output: true
+
 defaults:
   - scope:
       path: ""
@@ -38,6 +43,11 @@ defaults:
       layout: single
       author_profile: true
       show_date: true
+  - scope:
+      path: ""
+      type: translations
+    values:
+      layout: post
 
 paginate: 5
 paginate_path: /page:num/

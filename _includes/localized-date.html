@@ -1,0 +1,30 @@
+{%- comment -%}
+  date: post date. form: long (default) or short.
+  English keeps Jekyll's strftime. Other languages use i18n month names.
+{%- endcomment -%}
+{%- assign lang = include.locale | default: page.lang | default: "en" -%}
+{%- assign form = include.form | default: "long" -%}
+{%- if lang == "en" -%}
+  {%- if form == "short" -%}
+    {{- include.date | date: "%-d %b %Y" -}}
+  {%- else -%}
+    {{- include.date | date: "%-d %B %Y" -}}
+  {%- endif -%}
+{%- elsif lang == "zh-Hans" -%}
+  {{- include.date | date: "%Y" -}}年{{- include.date | date: "%-m" -}}月{{- include.date | date: "%-d" -}}日
+{%- else -%}
+  {%- assign calendar = site.data.i18n.months[lang] -%}
+  {%- assign month_num = include.date | date: "%m" | plus: 0 -%}
+  {%- assign month_name = "" -%}
+  {%- if form == "short" -%}
+    {%- assign month_names = calendar.short -%}
+  {%- else -%}
+    {%- assign month_names = calendar.long -%}
+  {%- endif -%}
+  {%- for name in month_names -%}
+    {%- if forloop.index == month_num -%}
+      {%- assign month_name = name -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {{- include.date | date: "%-d" -}}. {{ month_name }} {{ include.date | date: "%Y" }}{{ calendar.suffix }}
+{%- endif -%}

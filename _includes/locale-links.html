@@ -1,0 +1,32 @@
+{%- comment -%}
+  output: hreflang | switcher
+  An article's English path is page.source_url, or page.url when this is the English post.
+{%- endcomment -%}
+{%- assign output = include.output | default: "switcher" -%}
+{%- assign source = page.source_url | default: page.url -%}
+{%- assign article = false -%}
+{%- if page.layout == "post" or page.source_url -%}
+  {%- assign article = true -%}
+{%- endif -%}
+{%- assign xdefault = "" -%}
+{%- for locale in site.data.i18n.locales -%}
+  {%- assign href = "" -%}
+  {%- if article and locale.lang == "en" -%}
+    {%- assign href = source -%}
+  {%- elsif article -%}
+    {%- assign match = site.translations | where: "source_url", source | where: "lang", locale.lang | first -%}
+    {%- if match -%}{%- assign href = match.url -%}{%- endif -%}
+  {%- else -%}
+    {%- assign href = locale.home -%}
+  {%- endif -%}
+  {%- if href == "" -%}{%- continue -%}{%- endif -%}
+  {%- if locale.lang == "en" -%}{%- assign xdefault = href -%}{%- endif -%}
+  {%- if output == "hreflang" -%}
+<link rel="alternate" hreflang="{{ locale.lang }}" href="{{ href | absolute_url }}" />
+  {%- else -%}
+<li><a href="{{ href | prepend: site.baseurl }}" hreflang="{{ locale.lang }}" lang="{{ locale.lang }}"{% if href == page.url %} aria-current="page"{% endif %}>{{ locale.label }}</a></li>
+  {%- endif -%}
+{%- endfor -%}
+{%- if output == "hreflang" and xdefault != "" -%}
+<link rel="alternate" hreflang="x-default" href="{{ xdefault | absolute_url }}" />
+{%- endif -%}

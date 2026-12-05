@@ -1,0 +1,169 @@
+# Label, home path, and interface copy. Keys are the lang values pages set.
+# Article prose stays in _posts and _translations.
+locales:
+  - lang: en
+    label: English
+    home: /
+    og_locale: en_US
+  - lang: sr-Cyrl
+    label: Српски
+    home: /sr/
+    og_locale: sr_RS
+  - lang: de
+    label: Deutsch
+    home: /de/
+    og_locale: de_DE
+  - lang: zh-Hans
+    label: 简体中文
+    home: /zh-hans/
+    og_locale: zh_CN
+
+ui:
+  en:
+    author: "Slobodan Bogdanović"
+    monogram: SB
+    role: "Quality & Delivery Lead"
+    tagline: "Writing about software quality and engineering."
+    intro: "I help teams improve test strategy and deliver reliable releases."
+    latest: "Latest article"
+    more: "More articles"
+    work_title: "Work with me"
+    work_before: "Have a project in mind involving software quality, test strategy, or release delivery? I’d like to hear what you’re working on. Email me at "
+    work_after: "."
+    no_posts: "No posts yet."
+    articles: "Articles"
+    topics: "Topics"
+    in_this_article: "In this article"
+    all_articles: "All articles"
+    not_found_title: "Page not found"
+    not_found_deck: "The page you were looking for does not exist or has moved."
+    connect: "Connect on LinkedIn"
+    email: "Email"
+    language: "Language"
+    main_nav: "Main"
+  sr-Cyrl:
+    author: "Слободан Богдановић"
+    monogram: "СБ"
+    role: "Руководилац за квалитет и испоруку"
+    description: "Руководилац за квалитет и испоруку. Пишем о квалитету софтвера и инжењерству."
+    tagline: "Пишем о квалитету софтвера и инжењерству."
+    intro: "Помажем тимовима да унапреде стратегију тестирања и испоруче поуздана издања."
+    latest: "Најновији чланак"
+    more: "Још чланака"
+    work_title: "Радите са мном"
+    work_before: "Имате пројекат везан за квалитет софтвера, стратегију тестирања или испоруку издања? Желео бих да чујем на чему радите. Пишите ми на "
+    work_after: "."
+    no_posts: "Још нема чланака."
+    articles: "Чланци"
+    topics: "Теме"
+    in_this_article: "У овом чланку"
+    all_articles: "Сви чланци"
+    not_found_title: "Страница није пронађена"
+    not_found_deck: "Страница коју сте тражили не постоји или је премештена."
+    connect: "Повежите се на LinkedIn-у"
+    email: "Е-пошта"
+    language: "Језик"
+    main_nav: "Главни мени"
+  de:
+    author: "Slobodan Bogdanović"
+    monogram: SB
+    role: "Lead für Qualität und Auslieferung"
+    description: "Lead für Qualität und Auslieferung. Ich schreibe über Softwarequalität und Engineering."
+    tagline: "Ich schreibe über Softwarequalität und Engineering."
+    intro: "Ich helfe Teams, die Teststrategie zu verbessern und verlässliche Releases auszuliefern."
+    latest: "Neuester Artikel"
+    more: "Weitere Artikel"
+    work_title: "Arbeiten Sie mit mir"
+    work_before: "Haben Sie ein Vorhaben zu Softwarequalität, Teststrategie oder Release-Auslieferung? Ich möchte gern hören, woran Sie arbeiten. Schreiben Sie mir an "
+    work_after: "."
+    no_posts: "Noch keine Artikel."
+    articles: "Artikel"
+    topics: "Themen"
+    in_this_article: "In diesem Artikel"
+    all_articles: "Alle Artikel"
+    not_found_title: "Seite nicht gefunden"
+    not_found_deck: "Die gesuchte Seite existiert nicht oder wurde verschoben."
+    connect: "Auf LinkedIn verbinden"
+    email: "E-Mail"
+    language: "Sprache"
+    main_nav: "Hauptnavigation"
+  zh-Hans:
+    author: "Slobodan Bogdanović"
+    monogram: SB
+    role: "质量与交付负责人"
+    description: "质量与交付负责人。我写的是软件质量与工程。"
+    tagline: "我写的是软件质量与工程。"
+    intro: "我帮助团队改进测试策略，交付可靠的版本。"
+    latest: "最新文章"
+    more: "更多文章"
+    work_title: "与我合作"
+    work_before: "如果你有软件质量、测试策略或版本交付方面的项目，我很想听听你在做什么。请发邮件至"
+    work_after: "。"
+    no_posts: "还没有文章。"
+    articles: "文章"
+    topics: "主题"
+    in_this_article: "在本文中"
+    all_articles: "全部文章"
+    not_found_title: "找不到页面"
+    not_found_deck: "你要找的页面不存在或已移动。"
+    connect: "在 LinkedIn 上联系"
+    email: "电子邮件"
+    language: "语言"
+    main_nav: "主导航"
+
+months:
+  sr-Cyrl:
+    suffix: "."
+    long:
+      - јануара
+      - фебруара
+      - марта
+      - априла
+      - маја
+      - јуна
+      - јула
+      - августа
+      - септембра
+      - октобра
+      - новембра
+      - децембра
+    short:
+      - јан
+      - феб
+      - мар
+      - апр
+      - мај
+      - јун
+      - јул
+      - авг
+      - сеп
+      - окт
+      - нов
+      - дец
+  de:
+    long:
+      - Januar
+      - Februar
+      - März
+      - April
+      - Mai
+      - Juni
+      - Juli
+      - August
+      - September
+      - Oktober
+      - November
+      - Dezember
+    short:
+      - Jan.
+      - Feb.
+      - März
+      - Apr.
+      - Mai
+      - Juni
+      - Juli
+      - Aug.
+      - Sep.
+      - Okt.
+      - Nov.
+      - Dez.
