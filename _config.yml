@@ -4,6 +4,10 @@ plugins:
   - jekyll-paginate
   - jekyll-sitemap
 
+# This historical spec quotes retired public links; keep it in Git only.
+exclude:
+  - specs/001-add-a-home-link-at-the-end-of-each-post.md
+
 title: "Slobodan Bogdanović"
 name: "Slobodan Bogdanović"
 description: "Quality & Delivery Lead. Writing about software quality and engineering."
