@@ -146,6 +146,7 @@ a:hover {
 .prompt,
 .topbar,
 .topbar nav,
+.post-home,
 .shell,
 .post-date,
 .tags,
@@ -243,6 +244,12 @@ pre,
   width: min(68ch, calc(100% - 2rem));
   margin: 0 auto;
   padding: 1.5rem 0 3rem;
+}
+
+.post-home {
+  margin: 1.5rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
 
 .post-date,
