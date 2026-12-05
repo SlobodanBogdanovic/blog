@@ -19,6 +19,7 @@ Vetting for a third-party skill:
 - License: project-authored
 - Date added: 2026-11-21
 - Updated: 2026-11-28, so an update that changes a post's date or content deletes the old file and adds one new file whose date matches its filename, and asks one question only when that path cannot be chosen
+- Updated: 2026-12-05, so every post has an excerpt: one sentence from the post's text that explains it, shown under the title
 - Reason: no catalog skill knows `_posts/` or the existing posts
 - Review: written for this repo. `role-spec`, `role-review`, and `role-write` read it before the third-party skill. `role-frontend` follows `site-conventions` for site files.
 
@@ -51,6 +52,7 @@ Vetting for a third-party skill:
 - License: project-authored
 - Date added: 2026-11-22
 - Updated: 2026-11-25, to describe `_includes/head.html`, `assets/css/site.css`, and the self-hosted fonts, and to let a site ticket list those files without the issue naming them
+- Updated: 2026-12-05, to replace the terminal look with the "Insights" design for business readers, and to describe the shared header, footer, reading-time, and section-list includes
 - Reason: no catalog skill knows this home page or the split between `index.html` and the Minimal Mistakes setting in `_config.yml`
 - Review: written for this repo. `role-spec`, `role-review`, and `role-frontend` read it. It does not download further rules or ask for a secret.
 
