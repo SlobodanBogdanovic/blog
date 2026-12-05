@@ -4,25 +4,52 @@
   {% include head.html %}
 </head>
 <body>
-  <header class="topbar">
-    <p class="prompt"><span class="user">slobodan</span>@<span class="host">blog</span>:<span class="path">~/posts</span>$</p>
-    <nav>
-      <a href="{{ '/' | prepend: site.baseurl }}">home</a>
-      <a href="https://github.com/SlobodanBogdanovic">GitHub</a>
-      <a href="https://www.linkedin.com/in/bogdanovics">LinkedIn</a>
-      <a href="{{ '/feed.xml' | prepend: site.baseurl }}">feed</a>
-    </nav>
-  </header>
-  <article class="post">
-    <p class="post-date">{{ page.date | date: "%Y-%m-%d" }}</p>
-    {% if page.tags %}
-    <p class="tags">{% for tag in page.tags %}<span>{{ tag }}</span> {% endfor %}</p>
+  <div class="band">
+    {% include site-header.html %}
+    <header class="wrap article-head">
+      <p class="breadcrumb"><a href="{{ '/' | prepend: site.baseurl }}">Articles</a>{% if page.categories.size > 0 %} <span aria-hidden="true">›</span> <span class="breadcrumb__current">{{ page.categories | first }}</span>{% endif %}</p>
+      <h1 class="article-head__title">{{ page.title }}</h1>
+      {% if page.excerpt %}<p class="article-head__deck">{{ page.excerpt | strip_html | strip }}</p>{% endif %}
+      <p class="article-head__meta"><span class="article-head__author">Slobodan Bogdanović</span> · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time> · {% include reading-time.html html=content %}</p>
+    </header>
+  </div>
+
+  <div class="wrap article">
+    {% capture sections %}{% include section-list.html html=content class="toc" %}{% endcapture %}
+    {% assign sections = sections | strip %}
+    {% if sections != "" or page.tags.size > 0 %}
+    <aside class="article__aside">
+      {% if sections != "" %}
+      <nav aria-labelledby="toc-label">
+        <p class="eyebrow" id="toc-label">In this article</p>
+        {{ sections }}
+      </nav>
+      {% endif %}
+      {% if page.tags.size > 0 %}
+      <p class="eyebrow eyebrow--spaced">Topics</p>
+      <ul class="tags">
+        {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </aside>
     {% endif %}
-    <h1><span class="mark">#</span> {{ page.title }}</h1>
-    <div class="post-content">
-      {{ content }}
-    </div>
-    <p class="post-home"><a href="{{ '/' | prepend: site.baseurl }}">home</a></p>
-  </article>
+
+    <article class="article__body">
+      <div class="post-content">
+        {{ content }}
+      </div>
+      <div class="author-card">
+        <span class="monogram monogram--large" aria-hidden="true">SB</span>
+        <div class="author-card__text">
+          <p class="author-card__name">Slobodan Bogdanović</p>
+          <p class="author-card__role">Quality &amp; Delivery Lead</p>
+        </div>
+        <a class="author-card__link" href="https://www.linkedin.com/in/bogdanovics">Connect on LinkedIn <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="post-home"><a href="{{ '/' | prepend: site.baseurl }}"><span aria-hidden="true">←</span> All articles</a></p>
+    </article>
+  </div>
+
+  {% include site-footer.html %}
 </body>
 </html>

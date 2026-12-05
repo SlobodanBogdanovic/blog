@@ -46,11 +46,11 @@ categories:
   - Quality Engineering
 tags:
   - QA
-excerpt: "One sentence."
+excerpt: "One sentence that explains the post or gives it context."
 ---
 ```
 
-`layout: post` is required. `excerpt` is one sentence. Categories and tags stay short, in the style of the existing posts: Quality Engineering, Development, Books, QA, Testing, Agile.
+`layout: post` is required. `excerpt` is required on every post. It is one sentence, written from the post's own text, that explains the post or gives it context. The site shows it under the title on the home page and on the post page, and uses it for the page description. It does not repeat the post's first sentence, and it adds no claim the post does not make. Categories and tags stay short, in the style of the existing posts: Quality Engineering, Development, Books, QA, Testing, Agile.
 
 ## Voice
 

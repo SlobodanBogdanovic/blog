@@ -10,7 +10,7 @@ tags:
   - Agile
   - Engineering Management
   - Career
-excerpt: "The books that shaped how I plan, deliver, communicate, and lead engineering teams."
+excerpt: "Seventeen books, grouped into agile delivery, organizational performance, communication, and the path from tech lead to executive."
 ---
 
 Over the years I have collected a set of books that keep coming back in my work: planning and delivering software, building high-performing teams, and growing from engineer to leader. Here is the list, divided into groups so it is easier to pick what to read next.

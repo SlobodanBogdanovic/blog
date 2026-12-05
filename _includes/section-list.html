@@ -1,0 +1,15 @@
+{%- comment -%}
+  Lists the h2 headings of rendered post HTML as links. Pass html= and,
+  for links from another page, base= with that post's URL.
+{%- endcomment -%}
+{%- assign sl_parts = include.html | split: "<h2" -%}
+{%- if sl_parts.size > 1 -%}
+<ol class="{{ include.class }}">
+  {%- for sl_part in sl_parts offset: 1 -%}
+  {%- assign sl_head = sl_part | split: "</h2>" | first -%}
+  {%- assign sl_id = sl_head | split: 'id="' | last | split: '"' | first -%}
+  {%- capture sl_html %}<h2{{ sl_head }}</h2>{% endcapture %}
+  <li><a href="{{ include.base }}#{{ sl_id }}">{{ sl_html | strip_html | strip }}</a></li>
+  {%- endfor %}
+</ol>
+{%- endif -%}
