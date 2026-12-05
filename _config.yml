@@ -3,7 +3,12 @@ plugins:
   - jekyll-include-cache
   - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-feed
+
+# Keep repository workflow notes out of the public blog.
+exclude:
+  - AGENTS.md
+  - docs
+  - specs
 
 title: "Slobodan Bogdanović"
 name: "Slobodan Bogdanović"
@@ -13,6 +18,7 @@ baseurl: "/blog"
 
 author:
   name: "Slobodan Bogdanović"
+  email: "slobodan.bogdanovic@outlook.com"
   bio: "Quality & Delivery Lead. Writing about software quality and engineering."
   location: "Serbia"
   links:
@@ -31,7 +37,6 @@ defaults:
     values:
       layout: single
       author_profile: true
-      read_time: true
       show_date: true
 
 paginate: 5
