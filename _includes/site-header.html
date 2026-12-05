@@ -1,0 +1,11 @@
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="{{ '/' | prepend: site.baseurl }}"><span class="monogram" aria-hidden="true">SB</span><span>Slobodan Bogdanović</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="{{ '/' | prepend: site.baseurl }}"{% if include.current == "articles" %} aria-current="page"{% endif %}>Articles</a>
+      <a href="https://www.linkedin.com/in/bogdanovics">LinkedIn</a>
+      <a href="https://github.com/SlobodanBogdanovic">GitHub</a>
+      <a href="{{ '/feed.xml' | prepend: site.baseurl }}">RSS</a>
+    </nav>
+  </div>
+</header>
