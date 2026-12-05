@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Blog conventions
 
-Read this before `editorial-methodology`. This file wins on conflict.
+Read this before `blog-writing-guide` and `editorial-methodology`. This file wins on conflict.
 
 ## Path
 

@@ -64,4 +64,4 @@ When the subagent returns, the parent reports the result and stops.
 
 ## Skills
 
-`blog-conventions` is the voice and the file format for posts. `site-conventions` is the home page, the post layout, and which role may edit which file. `site-verification` is the test checklist. `editorial-methodology` is the vendored writing skill. `AGENTS.md` and the project skills win if a third-party skill disagrees. The register is `docs/ai-skills.md`.
+`blog-conventions` is the voice and the file format for posts. `blog-writing-guide` is the vendored writing skill for a post's opening, shape, headings, and close. `site-conventions` is the home page, the post layout, and which role may edit which file. `site-verification` is the test checklist. `editorial-methodology` is the vendored skill for citations, fact-checking, and revision. `AGENTS.md` and the project skills win if a third-party skill disagrees. The register is `docs/ai-skills.md`.

@@ -22,15 +22,26 @@ Vetting for a third-party skill:
 - Reason: no catalog skill knows `_posts/` or the existing posts
 - Review: written for this repo. `role-spec`, `role-review`, and `role-write` read it before the third-party skill. `role-frontend` follows `site-conventions` for site files.
 
+### blog-writing-guide
+
+- Topic: how a post opens, how it is shaped, which filler to cut, and how it closes
+- Source: https://github.com/getsentry/skills
+- skills.sh: https://www.skills.sh/getsentry/skills/blog-writing-guide
+- Commit: `a582c51ee29d0f35e6ac321340796f77d43da733`
+- License: Apache-2.0. The license file is at the upstream repo root and is copied to `.cursor/skills/blog-writing-guide/LICENSE`.
+- Date added: 2026-12-05
+- Reason: the writing skill for a post. Sentry maintains the repo. The vendored skill is the single file `SKILL.md`.
+- Review: read `SKILL.md`. It does not download further rules, run an install script, or ask for a secret. It does not name this repo. `AGENTS.md` lists the parts that are not followed: the Sentry pronoun and product example, the SEO section, the em-dash ban, an invented number or diagram, and any publish step. `blog-conventions` still sets the path, the front matter, and the first-person voice.
+
 ### editorial-methodology
 
-- Topic: planning, structure, voice, citations, revision, and fact-checking
+- Topic: citations, fact-checking, and revision
 - Source: https://github.com/magnus919/hermes-profiles
 - skills.sh: https://www.skills.sh/magnus919/hermes-profiles/editorial-methodology
 - Commit: `867a555e13bae53a3945aa5328b1e09d347268cc`
 - License: MIT. The license file is at the upstream repo root and is copied to `.cursor/skills/editorial-methodology/LICENSE`.
 - Date added: 2026-11-21
-- Reason: one editorial skill for spec, review, and the draft. The repo has about 340 stars. It is archived, so the SHA stays pinned.
+- Reason: citations, fact-checking, and the revision pass. The repo has about 340 stars. It is archived, so the SHA stays pinned. `blog-writing-guide` is the writing skill for a post, so `voice-reference.md` and `article-structures.md` stay in the folder and are not read.
 - Review: read `SKILL.md` and all five files in `references/`. The skill is a short process plus those notes. It does not download further rules, run an install script, ask for a secret, or tell the agent to override `AGENTS.md`. The publish step in the lifecycle is not followed. Opening the pull request ends the run.
 
 ### site-conventions
@@ -55,9 +66,9 @@ Vetting for a third-party skill:
 
 Who reads which file:
 
-- `role-spec` reads `blog-conventions`, `site-conventions`, and, for a post, `references/article-structures.md` and `references/voice-reference.md`.
-- `role-review` reads `blog-conventions`, `site-conventions`, `references/revision-protocol.md`, `references/fact-checking.md`, and `references/source-hygiene.md`.
-- `role-write` reads `blog-conventions`, `references/voice-reference.md`, and `references/source-hygiene.md`.
+- `role-spec` reads `blog-conventions`, `site-conventions`, and, for a post, `blog-writing-guide`.
+- `role-review` reads `blog-conventions`, `site-conventions`, and, for a post, `blog-writing-guide`, plus `references/revision-protocol.md`, `references/fact-checking.md`, and `references/source-hygiene.md`.
+- `role-write` reads `blog-conventions`, `blog-writing-guide`, and `references/source-hygiene.md`.
 - `role-frontend` reads `site-conventions`.
 - `role-test` reads `blog-conventions` and `site-verification`.
 
@@ -81,4 +92,4 @@ These were looked up on skills.sh and were not installed.
 
 ## Maintenance
 
-Update `editorial-methodology` only by reading the whole skill at a new SHA and replacing the vendored files. Do not auto-update.
+Update `editorial-methodology` or `blog-writing-guide` only by reading the whole skill at a new SHA and replacing the vendored files. Do not auto-update.

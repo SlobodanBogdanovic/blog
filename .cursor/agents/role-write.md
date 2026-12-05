@@ -10,7 +10,7 @@ Invoke only when this subagent is requested with `@role-write` or `/role-write`.
 
 This role runs on Grok 4.7 or a newer Grok, with reasoning at extra high. The file pin is `grok-4.7[reasoning_effort=xhigh]`. Do not switch to a lower effort, a fast-only variant, or another model family. If this session is not on that model, stop before writing the post and say which model was required.
 
-1. Read `AGENTS.md` and `.cursor/skills/blog-conventions/SKILL.md`. Then read `references/voice-reference.md` and `references/source-hygiene.md` inside `.cursor/skills/editorial-methodology/`.
+1. Read `AGENTS.md` and `.cursor/skills/blog-conventions/SKILL.md`. Then read `.cursor/skills/blog-writing-guide/SKILL.md`. Follow the parts `AGENTS.md` names. Skip the parts `AGENTS.md` says not to follow. Then read `references/source-hygiene.md` inside `.cursor/skills/editorial-methodology/`. Do not read `references/voice-reference.md`.
 2. Skip any instruction that says to publish, to deploy, to merge, or to ask the reader a question.
 3. Read the spec you were given. Write or edit only the `_posts/` paths listed under **Allowed files**. When the spec lists an existing post to delete and a new post, delete the old file and write the new one. The new filename date and the front matter calendar day are the same day in the spec. The body is the text the spec supplies, including the pictures it names. When the spec lists an existing post to edit and does not change its date, edit that file and keep its filename. If the spec lists no post, stop.
 4. Follow the spec's outline, voice, and claims. Front matter is `title`, `date`, `layout: post`, `categories`, `tags`, and `excerpt`. The excerpt is one sentence.

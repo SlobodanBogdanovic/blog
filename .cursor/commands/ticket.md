@@ -10,7 +10,7 @@ Launch `role-spec`, `role-review`, `role-write`, `role-frontend`, and `role-test
 
 Ignore a role's "Next:" line. A role must not launch another role. Each task prompt starts with the `@role-...` invocation so the role accepts the job, and tells that role not to commit, push, merge, or open a pull request.
 
-Read `AGENTS.md` before any git write. Do not follow the publish step in `editorial-methodology`.
+Read `AGENTS.md` before any git write. Do not follow the publish step in `editorial-methodology`. Do not follow the parts of `blog-writing-guide` that `AGENTS.md` skips.
 
 Never read or write `.env` files or secrets. Never merge. Never commit to the default branch. Never push the default branch.
 
