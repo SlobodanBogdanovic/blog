@@ -9,10 +9,10 @@ tags:
   - API
   - Frontend
   - Testing
-excerpt: "API Response Simulator intercepts fetch and XMLHttpRequest in the browser and returns a fake response without calling the real server."
+excerpt: "I built API Response Simulator, a Chrome extension that mocks an API in the browser, and I am sharing the source on GitHub."
 ---
 
-Intercept HTTP requests (`fetch` and `XMLHttpRequest`) in the browser and return fake responses — without the real server ever being called. Built for front-end developers who need to mock APIs during development, testing, or demos.
+I built API Response Simulator to intercept HTTP requests (`fetch` and `XMLHttpRequest`) in the browser and return fake responses — without the real server ever being called. I am sharing it so other people can mock an API during development, testing, or demos.
 
 ## Download and install
 
