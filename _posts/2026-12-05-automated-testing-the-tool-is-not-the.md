@@ -8,7 +8,7 @@ tags:
   - QA
   - Testing
   - Test Automation
-excerpt: "The tool is almost never what makes test automation succeed."
+excerpt: "A test suite succeeds because of a strategy for what to test and who owns it, not because of Cypress or Playwright — and AI-generated tests raise the stakes."
 ---
 
 **The tool is almost never what makes test automation succeed.** Cypress or Playwright matters far less than *what* you test and *how* you test it. That was always true, and in AI-assisted development it matters even more.

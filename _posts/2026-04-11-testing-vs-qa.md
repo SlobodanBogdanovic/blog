@@ -9,7 +9,7 @@ tags:
   - Testing
   - Software Quality
   - Agile
-excerpt: "In many teams, QA and Testing are used interchangeably. From an engineering perspective, this is a mistake."
+excerpt: "Testing gathers information about the product as it is; quality assurance shapes the process so fewer defects get in."
 ---
 
 In many teams, "QA" and "Testing" are used interchangeably. From an engineering perspective, this is a mistake. Confusing the two leads to bottlenecks and misaligned expectations about who is responsible for quality.
