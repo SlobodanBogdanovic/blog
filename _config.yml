@@ -4,9 +4,11 @@ plugins:
   - jekyll-paginate
   - jekyll-sitemap
 
-# This historical spec quotes retired public links; keep it in Git only.
+# Keep repository workflow notes out of the public blog.
 exclude:
-  - specs/001-add-a-home-link-at-the-end-of-each-post.md
+  - AGENTS.md
+  - docs
+  - specs
 
 title: "Slobodan Bogdanović"
 name: "Slobodan Bogdanović"
