@@ -1,0 +1,55 @@
+{%- for locale in site.data.i18n.locales -%}
+  {%- assign code = locale.lang -%}
+  {%- assign ui = site.data.i18n.ui[code] -%}
+  {%- capture panel -%}
+  <div class="band">
+    {% include site-header.html locale=code %}
+    <header class="wrap article-head">
+      <p class="eyebrow eyebrow--on-band">404</p>
+      <h1 class="article-head__title">{{ ui.not_found_title }}</h1>
+      <p class="article-head__deck">{{ ui.not_found_deck }}</p>
+    </header>
+  </div>
+  <main class="wrap not-found">
+    <p class="post-home"><a href="{{ locale.home | prepend: site.baseurl }}"><span aria-hidden="true">←</span> {{ ui.all_articles }}</a></p>
+  </main>
+  {% include site-footer.html locale=code %}
+  {%- endcapture -%}
+  {%- if code == "en" -%}
+<div id="not-found" class="not-found-root" lang="en">
+{{ panel }}
+</div>
+  {%- else -%}
+<template data-home="{{ locale.home | prepend: site.baseurl }}" data-lang="{{ code }}" data-title="{{ ui.author | escape }} — {{ ui.role | escape }}">
+{{ panel }}
+</template>
+  {%- endif -%}
+{%- endfor -%}
+<script>
+(function () {
+  var path = (window.location && window.location.pathname) || "/";
+  var nodes = document.querySelectorAll("template[data-home]");
+  var best = null;
+  var bestLen = 0;
+  for (var i = 0; i < nodes.length; i++) {
+    var home = nodes[i].getAttribute("data-home") || "";
+    var bare = home.slice(-1) === "/" ? home.slice(0, -1) : home;
+    if (home && (path === bare || path.indexOf(home) === 0) && home.length > bestLen) {
+      best = nodes[i];
+      bestLen = home.length;
+    }
+  }
+  if (!best || !best.content) return;
+  var slot = document.getElementById("not-found");
+  if (!slot) return;
+  var lang = best.getAttribute("data-lang");
+  slot.textContent = "";
+  slot.appendChild(best.content.cloneNode(true));
+  if (lang) {
+    slot.setAttribute("lang", lang);
+    document.documentElement.lang = lang;
+  }
+  var title = best.getAttribute("data-title");
+  if (title) document.title = title;
+})();
+</script>

@@ -1,10 +1,12 @@
+{%- assign lang = include.locale | default: page.lang | default: "en" -%}
+{%- assign ui = site.data.i18n.ui[lang] -%}
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
-    <p><span class="site-footer__name">Slobodan Bogdanović</span> · Quality &amp; Delivery Lead</p>
+    <p><span class="site-footer__name">{{ ui.author | escape }}</span> · {{ ui.role | escape }}</p>
     <p class="site-footer__links">
       <a href="https://www.linkedin.com/in/bogdanovics">LinkedIn</a>
       <a href="https://github.com/SlobodanBogdanovic">GitHub</a>
-      <a href="mailto:{{ site.author.email }}">Email</a>
+      <a href="mailto:{{ site.author.email }}">{{ ui.email }}</a>
     </p>
   </div>
 </footer>

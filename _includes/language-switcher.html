@@ -1,0 +1,7 @@
+{%- assign lang = include.current | default: page.lang | default: "en" -%}
+{%- assign ui = site.data.i18n.ui[lang] -%}
+<nav class="lang-switch" aria-label="{{ ui.language | escape }}">
+  <ul>
+    {%- include locale-links.html output="switcher" -%}
+  </ul>
+</nav>
