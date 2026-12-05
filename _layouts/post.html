@@ -14,9 +14,17 @@
     </header>
   </div>
 
-  <div class="wrap article">
+  <main class="wrap article">
     {% capture sections %}{% include section-list.html html=content class="toc" %}{% endcapture %}
     {% assign sections = sections | strip %}
+    {% if page.tags.size > 0 %}
+    {% capture topics %}
+    <p class="eyebrow">Topics</p>
+    <ul class="tags">
+      {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
+    </ul>
+    {% endcapture %}
+    {% endif %}
     {% if sections != "" or page.tags.size > 0 %}
     <aside class="article__aside">
       {% if sections != "" %}
@@ -26,18 +34,25 @@
       </nav>
       {% endif %}
       {% if page.tags.size > 0 %}
-      <p class="eyebrow eyebrow--spaced">Topics</p>
-      <ul class="tags">
-        {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
-      </ul>
+      <div class="article__topics">{{ topics }}</div>
       {% endif %}
     </aside>
+    {% endif %}
+
+    {% if sections != "" %}
+    <details class="article__outline">
+      <summary>In this article</summary>
+      {{ sections }}
+    </details>
     {% endif %}
 
     <article class="article__body">
       <div class="post-content">
         {{ content }}
       </div>
+      {% if page.tags.size > 0 %}
+      <div class="article__topics-mobile">{{ topics }}</div>
+      {% endif %}
       <div class="author-card">
         <span class="monogram monogram--large" aria-hidden="true">SB</span>
         <div class="author-card__text">
@@ -48,7 +63,7 @@
       </div>
       <p class="post-home"><a href="{{ '/' | prepend: site.baseurl }}"><span aria-hidden="true">←</span> All articles</a></p>
     </article>
-  </div>
+  </main>
 
   {% include site-footer.html %}
 </body>

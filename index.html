@@ -12,11 +12,7 @@ layout: none
     <section class="wrap hero">
       <p class="eyebrow eyebrow--on-band">Quality &amp; Delivery Lead</p>
       <h1 class="hero__title">Writing about software quality and engineering.</h1>
-      <p class="hero__intro">I help engineering teams ship reliably: test strategy, release delivery, and coordination across teams.</p>
-      <p class="hero__actions">
-        <a class="button button--light" href="https://www.linkedin.com/in/bogdanovics">Connect on LinkedIn</a>
-        <a class="button button--outline" href="mailto:{{ site.author.email }}">Send me an email</a>
-      </p>
+      <p class="hero__intro">I help teams improve test strategy and deliver reliable releases.</p>
     </section>
   </div>
 
@@ -27,21 +23,10 @@ layout: none
     <section aria-labelledby="latest-label">
       <p class="eyebrow" id="latest-label">Latest article</p>
       <article class="feature">
-        <div class="feature__main">
-          <p class="eyebrow eyebrow--accent">{{ latest.categories | first }}</p>
-          <h2 class="feature__title"><a href="{{ latest_url }}">{{ latest.title }}</a></h2>
-          {% if latest.excerpt %}<p class="feature__deck">{{ latest.excerpt | strip_html | strip }}</p>{% endif %}
-          <p class="meta"><time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%-d %B %Y" }}</time></p>
-          <a class="read-more" href="{{ latest_url }}">Read the article <span aria-hidden="true">→</span></a>
-        </div>
-        {% capture latest_sections %}{% include section-list.html html=latest.content base=latest_url class="feature__sections" %}{% endcapture %}
-        {% assign latest_sections = latest_sections | strip %}
-        {% if latest_sections != "" %}
-        <div class="feature__aside">
-          <p class="eyebrow">In this article</p>
-          {{ latest_sections }}
-        </div>
-        {% endif %}
+        <p class="eyebrow eyebrow--accent">{{ latest.categories | first }}</p>
+        <h2 class="feature__title"><a href="{{ latest_url }}">{{ latest.title }}</a></h2>
+        {% if latest.excerpt %}<p class="feature__deck">{{ latest.excerpt | strip_html | strip }}</p>{% endif %}
+        <p class="meta"><time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%-d %B %Y" }}</time></p>
       </article>
     </section>
     {% else %}
@@ -50,12 +35,7 @@ layout: none
 
     {% if site.posts.size > 1 %}
     <section class="more" aria-labelledby="more-label">
-      <div class="more__head">
-        <h2 class="section-title" id="more-label">More articles</h2>
-        <ul class="topics" aria-label="Topics">
-          {% for category in site.categories %}<li>{{ category[0] }}</li>{% endfor %}
-        </ul>
-      </div>
+      <h2 class="section-title" id="more-label">More articles</h2>
       <ol class="cards">
         {% for post in site.posts offset: 1 %}
         <li class="card">
@@ -71,7 +51,7 @@ layout: none
 
     <section class="work" aria-labelledby="work-label">
       <h2 class="section-title" id="work-label">Work with me</h2>
-      <p>I am open to consulting on test strategy and release delivery, alongside my job. It is the same work I write about here. Email me at <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>.</p>
+      <p>Have a project in mind involving software quality, test strategy, or release delivery? I’d like to hear what you’re working on. Email me at <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>.</p>
     </section>
   </main>
 
