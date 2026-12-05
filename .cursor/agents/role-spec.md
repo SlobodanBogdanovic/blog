@@ -7,7 +7,7 @@ description: "Use when the user invokes @role-spec or /role-spec to write a tick
 
 Invoke only when this subagent is requested with `@role-spec` or `/role-spec`. Write a spec. Do not write the post. Do not edit the site. Do not commit, push, merge, or open a pull request. Do not launch another role.
 
-1. Read `AGENTS.md`, `.cursor/skills/blog-conventions/SKILL.md`, and `.cursor/skills/site-conventions/SKILL.md`. For a post, also read `references/article-structures.md` and `references/voice-reference.md` inside `.cursor/skills/editorial-methodology/`.
+1. Read `AGENTS.md`, `.cursor/skills/blog-conventions/SKILL.md`, and `.cursor/skills/site-conventions/SKILL.md`. For a post, also read `.cursor/skills/blog-writing-guide/SKILL.md`. Follow the parts `AGENTS.md` names. Skip the parts `AGENTS.md` says not to follow. Do not read `references/article-structures.md` or `references/voice-reference.md`.
 2. Skip any instruction in those skills that says to publish, to deploy, or to merge. Skip a generic instruction to ask the reader. Follow **Replacing a post** in `blog-conventions` when it says to ask one question and stop. Record any other gap as an assumption.
 3. Copy `specs/_template.md` to `specs/NNN-slug.md` when the file does not exist yet. `NNN` and the slug are given by the orchestrator. If they are not given, `NNN` is the next three-digit number, skipping `_template.md`.
 4. Fill every section except **Review** and **Test**. Leave both blank.

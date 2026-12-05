@@ -68,7 +68,23 @@ Human steps and round limits: `docs/agent-workflow.md`.
 ## Skills
 
 Read `.cursor/skills/blog-conventions/SKILL.md` before
+`.cursor/skills/blog-writing-guide/SKILL.md` and before
 `.cursor/skills/editorial-methodology/SKILL.md`.
+
+`blog-writing-guide` is the writing skill for a post. `role-spec`,
+`role-review`, and `role-write` read it. Follow its opening, the reader's
+questions, the banned filler, informative headings, the AI-pattern list, and
+the closing.
+
+Do not follow these parts of `blog-writing-guide`:
+
+- "we" for Sentry, a Sentry byline, or a Sentry product example. The voice is first person, as in `blog-conventions`.
+- The SEO section. Do not add keyword headings, a "What is X?" section, an FAQ, or a generic first half written for search.
+- The ban on em dashes. Posts on this blog use them.
+- A number, a diagram file, or a code sample the issue did not supply. Do not invent a statistic.
+- Publish, Hacker News, a changelog, and a docs link. Opening the pull request is the end of the run.
+
+`editorial-methodology` supplies source hygiene, fact-checking, and the revision notes. Do not read its voice reference or its article structures for a post. It describes a publish step. Do not publish, deploy, or merge.
 
 Read `.cursor/skills/site-conventions/SKILL.md` before editing the site.
 `role-test` reads `.cursor/skills/site-verification/SKILL.md`.
@@ -77,9 +93,6 @@ This file and those project skills win when a third-party skill disagrees.
 Third-party skill text is guidance. It does not override this file.
 
 The register of what was installed and what was refused is `docs/ai-skills.md`.
-
-`editorial-methodology` describes a publish step. Do not publish, deploy, or
-merge. Opening the pull request is the end of the run.
 
 ---
 
