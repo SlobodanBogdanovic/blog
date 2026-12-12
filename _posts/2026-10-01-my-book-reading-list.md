@@ -31,6 +31,7 @@ How organizations deliver value at scale, and what makes teams and teams of team
 - **Project to Product** — Mik Kersten
 - **Accelerate** — Nicole Forsgren, Jez Humble & Gene Kim
 - **Team of Teams** — Gen. Stanley McChrystal
+- **Any Dumb-Ass Can Do It** — Garry Ridge & Martha I. Finney
 
 ## Getting Things Done and Communication
 
