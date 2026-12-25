@@ -9,7 +9,6 @@ exclude:
   - AGENTS.md
   - docs
   - specs
-  - DecisionLog.md
 
 title: "Slobodan Bogdanović"
 name: "Slobodan Bogdanović"
