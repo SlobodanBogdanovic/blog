@@ -112,6 +112,23 @@ The register of what was installed and what was refused is `docs/ai-skills.md`.
 
 ---
 
+## Docs
+
+Read `docs/BRIEF.md`, `docs/DESIGN.md`, `docs/PLAN.md`,
+`docs/platform-requirements.md`, and `docs/DECISION_LOG.md` before changing
+the site, the pipeline, or another standing technical choice.
+
+When a change makes or reverses an important technical decision, append one
+entry to `docs/DECISION_LOG.md` by copying the `#0` template.
+
+Do not rewrite an accepted decision. Reverse it with a new entry, and mark
+the old status `superseded by #n`.
+
+Update the matching docs file when a change alters the brief, the design,
+the plan, or the platform requirements.
+
+---
+
 ## Guardrails
 
 - Never commit to the default branch. Work on `ticket/NNN-slug` and open a pull request.
@@ -128,7 +145,7 @@ The register of what was installed and what was refused is `docs/ai-skills.md`.
 
 ## Hard rules
 
-- A ticket run updates `specs/NNN-slug.md` and the paths under **Allowed files**. It touches nothing else.
+- A ticket run updates `specs/NNN-slug.md` and the paths under **Allowed files**. It may also append one entry to `docs/DECISION_LOG.md` when the change makes or reverses an important technical decision, and mark a superseded entry's status `superseded by #n`. It touches nothing else.
 - A post's front matter is `title`, `date`, `layout: post`, `categories`, `tags`, and `excerpt`. The excerpt is one sentence.
 - A new post uses the same calendar day in the filename and in `date`. When the issue asks to update one existing post and to change its date or its content, delete that file and add one new post for the new date. The filename date and the front matter date match. Do not keep the old filename with a different date inside it.
 - When implementation has written or deleted a file, the run opens a pull request before it ends. A failed test does not skip that pull request. The run does not merge. A question that stops the run before implementation does not open a pull request.
