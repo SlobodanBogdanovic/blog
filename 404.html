@@ -11,14 +11,13 @@ permalink: /404.html
   <div class="band">
     {% include site-header.html %}
     <header class="wrap article-head">
-      <p class="eyebrow eyebrow--on-band">404</p>
-      <h1 class="article-head__title">Page not found</h1>
+      <h1>Page not found</h1>
       <p class="article-head__deck">The page you were looking for does not exist or has moved.</p>
     </header>
   </div>
 
   <main class="wrap not-found">
-    <p class="post-home"><a href="{{ '/' | prepend: site.baseurl }}"><span aria-hidden="true">←</span> All articles</a></p>
+    <p><a href="{{ '/' | prepend: site.baseurl }}">All articles</a></p>
   </main>
 
   {% include site-footer.html %}

@@ -10,11 +10,11 @@ Read this before changing the site. `AGENTS.md` wins on conflict. For a post, `b
 
 ## What the pages are
 
-The site is written for business and management readers. The design is called "Insights": a navy band at the top, a white page (a deep navy page in dark mode), Inter type, and one teal accent. There is no terminal look: no shell prompts, no blinking cursor, no `#` before headings, and no monospace outside code.
+The site is written for business and management readers. The home page leads with the author: name, role, one sentence, and contact links, then the articles. A navy band sits at the top, the page is white (a deep navy page in dark mode), the type is Inter, and there is one teal accent. There is no terminal look: no shell prompts, no blinking cursor, no `#` before headings, and no monospace outside code. No photo is published until one is supplied. A later photo can sit beside the home introduction.
 
-`index.html` is the home page. It sets `layout: none` and does not use a theme layout. The navy band holds the site header, the role ("Quality & Delivery Lead"), the tagline, and buttons to LinkedIn and the RSS feed. Below the band, the latest post is a card with its category, reading time, title, excerpt, date, and its section list. The other posts follow in a grid of cards, with a static list of topics from `site.categories`. Everything comes from `site.posts`.
+`index.html` is the home page. It sets `layout: none` and does not use a theme layout. The navy band holds the navigation and the introduction. The article list follows directly, with no section heading. Each row has the title, the excerpt, the category, and the date. Everything comes from `site.posts`.
 
-`_layouts/post.html` is the post page. A post sets `layout: post`. The navy band holds the site header, a breadcrumb (Articles › category), the title, the post's `excerpt` directly under the title, then the author, the date, and the reading time. The body sits beside an "In this article" list of the post's `##` headings and the tags. It ends with an author card and a link back to all articles.
+`_layouts/post.html` is the post page. A post sets `layout: post`. The navy band holds the site header, the title, the post's `excerpt` directly under the title, then the category and the date. The title uses the same size as the home-page name. The body sits beside an "In this article" list of the post's `##` headings. It ends with the tags, a short note about the author, and two later articles.
 
 `404.html` is the not-found page. It sets `layout: none` and shows the same header, "Page not found", and a link home.
 
@@ -22,7 +22,7 @@ Every post has an `excerpt`: one sentence, written from the post's text, that ex
 
 `_includes/head.html` is the `<head>` of every page: the page title, the description and social meta tags, the favicon (`assets/favicon.png`), the feed link, and the stylesheet link.
 
-`_includes/site-header.html` and `_includes/site-footer.html` are the shared header and footer. `_includes/reading-time.html` computes the reading time from the word count (200 words a minute, rounded up). `_includes/section-list.html` lists a post's `##` headings from its rendered HTML.
+`_includes/site-header.html` and `_includes/site-footer.html` are the shared header and footer. `_includes/post-list.html` lists posts from `site.posts`. `_includes/section-list.html` lists a post's `##` headings from its rendered HTML.
 
 `assets/css/site.css` holds all the CSS for every page. No page has inline styles. It defines the light and dark colors as custom properties, switched with `prefers-color-scheme`, and its header comment records the contrast checks. The type is Inter (400 and 600 only) for text and JetBrains Mono for code. Both are self-hosted in `assets/fonts/` and loaded by `@font-face` rules in `site.css`.
 

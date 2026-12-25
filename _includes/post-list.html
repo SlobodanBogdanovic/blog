@@ -1,0 +1,19 @@
+{%- comment -%}
+  Lists posts from site.posts. Optional limit= and skip= (a post URL to leave out).
+{%- endcomment -%}
+{%- assign list_count = 0 -%}
+{%- assign list_limit = include.limit | default: 100 | plus: 0 -%}
+<ol class="list">
+  {%- for post in site.posts -%}
+  {%- if include.skip != post.url and list_count < list_limit -%}
+  <li>
+    <div>
+      <h3><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a></h3>
+      {%- if post.excerpt -%}<p>{{ post.excerpt | strip_html | strip }}</p>{%- endif -%}
+    </div>
+    <p class="when">{{ post.categories | first }}<span class="when__sep">, </span><br><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time></p>
+  </li>
+  {%- assign list_count = list_count | plus: 1 -%}
+  {%- endif -%}
+  {%- endfor -%}
+</ol>
