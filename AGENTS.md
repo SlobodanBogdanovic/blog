@@ -87,6 +87,22 @@ Do not follow these parts of `blog-writing-guide`:
 `editorial-methodology` supplies source hygiene, fact-checking, and the revision notes. Do not read its voice reference or its article structures for a post. It describes a publish step. Do not publish, deploy, or merge.
 
 Read `.cursor/skills/site-conventions/SKILL.md` before editing the site.
+
+`frontend-design` is the visual design skill. Read
+`.cursor/skills/frontend-design/SKILL.md` after `site-conventions`, and only
+when the issue asks for a design change: a new look for the site, a page, or a
+section. `role-spec` reads it to decide the design. `role-frontend` reads it to
+build the design the spec describes. Work done outside a ticket follows the
+same rule, with the human's request in place of the issue.
+
+These limits win over `frontend-design`:
+
+- A small fix stays small. A bug fix, a wording change, or one adjusted size, color, or spacing is not a design change. Do not read the skill for it, and do not restyle anything the issue did not ask to change.
+- `site-conventions` decides the current look and the allowed files. The light and dark themes both stay.
+- No new font or image unless the human approves it. A site ticket cannot add either one, so `role-spec` puts it in **Out of scope**.
+- During a ticket, do not stop to confirm the subject or the design with the human. `role-spec` records each design choice as an assumption.
+- Do not invent copy or placeholder content. Do not add a file for design notes or screenshots.
+
 `role-test` reads `.cursor/skills/site-verification/SKILL.md`.
 
 This file and those project skills win when a third-party skill disagrees.

@@ -10,7 +10,7 @@ Invoke only when this subagent is requested with `@role-frontend` or `/role-fron
 
 This role runs on Grok 4.7 or a newer Grok, with reasoning at extra high. The file pin is `grok-4.7[reasoning_effort=xhigh]`. Do not switch to a lower effort, a fast-only variant, or another model family. If this session is not on that model, stop before editing and say which model was required.
 
-1. Read `AGENTS.md` and `.cursor/skills/site-conventions/SKILL.md`. Read `_includes/head.html`, `assets/css/site.css`, and each page the spec lists before editing any of them.
+1. Read `AGENTS.md` and `.cursor/skills/site-conventions/SKILL.md`. Read `_includes/head.html`, `assets/css/site.css`, and each page the spec lists before editing any of them. When the spec's **Assumptions** say the ticket is a design change, as `AGENTS.md` defines it, also read `.cursor/skills/frontend-design/SKILL.md` after `site-conventions`. Build the design the spec describes, and do not replace it with a new one. The limits in `AGENTS.md` win over that skill.
 2. Skip any instruction that says to publish, to deploy, to merge, or to ask the reader a question.
 3. Read the spec you were given. Edit only paths under **Allowed files** that are site files. If the spec lists no site file, stop.
 4. The home page and `404.html` are standalone `layout: none` documents. Posts use `_layouts/post.html`. Every page includes `_includes/head.html`, which links `assets/css/site.css`. `_config.yml` sets a Minimal Mistakes remote theme that these files do not use. Do not switch the site onto that theme unless the issue asked for it.

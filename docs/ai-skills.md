@@ -45,6 +45,16 @@ Vetting for a third-party skill:
 - Reason: citations, fact-checking, and the revision pass. The repo has about 340 stars. It is archived, so the SHA stays pinned. `blog-writing-guide` is the writing skill for a post, so `voice-reference.md` and `article-structures.md` stay in the folder and are not read.
 - Review: read `SKILL.md` and all five files in `references/`. The skill is a short process plus those notes. It does not download further rules, run an install script, ask for a secret, or tell the agent to override `AGENTS.md`. The publish step in the lifecycle is not followed. Opening the pull request ends the run.
 
+### frontend-design
+
+- Topic: visual design when an issue asks for a new look: palette, type, layout, motion, and the defaults that make a page look generated
+- Source: https://github.com/anthropics/claude-plugins-official, in `plugins/frontend-design`, version 1.1.1
+- Commit: `30202c767cfaf325212b3921ab484f83adaec850`
+- License: Apache-2.0. The license file is at the upstream plugin root and is copied to `.cursor/skills/frontend-design/LICENSE`. The front matter of `SKILL.md` points to `LICENSE.txt`, an upstream copy of the same terms without the appendix. That file is not copied, and `SKILL.md` is left as it is upstream. Here the terms are in `LICENSE`.
+- Date added: 2026-12-25
+- Reason: the design skill for a design change. It was refused earlier because it would restyle the page away from the HTML already in this repo. The owner now wants it for design work, and `AGENTS.md` limits it to an issue that asks for a design change. Anthropic maintains the repo. The vendored skill is the single file `SKILL.md`.
+- Review: read `SKILL.md`. It does not download further rules, run an install script, or ask for a secret. It does not name this repo. `AGENTS.md` lists the limits that win over it: a small fix stays small, `site-conventions` decides the current look and the allowed files, the light and dark themes both stay, no new font or image without the human's approval, design choices are recorded as assumptions instead of confirmed, and no invented copy or extra files.
+
 ### site-conventions
 
 - Topic: the home page, the post layout, the 404 page, the shared head include and stylesheet, the unused remote theme, where a design change goes, and which role may edit which file
@@ -68,10 +78,10 @@ Vetting for a third-party skill:
 
 Who reads which file:
 
-- `role-spec` reads `blog-conventions`, `site-conventions`, and, for a post, `blog-writing-guide`.
+- `role-spec` reads `blog-conventions`, `site-conventions`, for a post, `blog-writing-guide`, and, for a design change, `frontend-design`.
 - `role-review` reads `blog-conventions`, `site-conventions`, and, for a post, `blog-writing-guide`, plus `references/revision-protocol.md`, `references/fact-checking.md`, and `references/source-hygiene.md`.
 - `role-write` reads `blog-conventions`, `blog-writing-guide`, and `references/source-hygiene.md`.
-- `role-frontend` reads `site-conventions`.
+- `role-frontend` reads `site-conventions` and, for a design change, `frontend-design`.
 - `role-test` reads `blog-conventions` and `site-verification`.
 
 ## Refused
@@ -83,7 +93,6 @@ These were looked up on skills.sh and were not installed.
 - **writing-plans** (obra/superpowers) and **implement-spec** (mattpocock/skills). They are for code, tests, and ticket graphs.
 - **content-blog** (vstorm-co/content-skills), **editorial-copy** (srstomp/copyskills), **medium-style-blog-writer** (samihalawa/medium-style-blog-writer-skill), and **house-style** (RightBlogger/bloggingskills). They push a marketing or SEO voice, ask which template to use, or ban punctuation this blog already uses. Those source repos are small.
 - Pull-request review skills. `role-review` reviews the spec. The human reviews the pull request.
-- **frontend-design** (anthropics/skills). It would restyle the page away from the HTML already in this repo.
 - **skill-creator** (anthropics/skills). The project skills for this repo are written here. That catalog skill is not installed.
 - **pre-publish-checker** (notque/vexjoy-agent). It is Hugo, it is aimed at SEO, and it treats the job as publishing.
 - **publishing-checklist** (Christos-Hadjinikolis/Christos-Hadjinikolis.github.io). It is another person's Jekyll site, it calls `make build`, and it is framed as a deploy.
@@ -94,4 +103,4 @@ These were looked up on skills.sh and were not installed.
 
 ## Maintenance
 
-Update `editorial-methodology` or `blog-writing-guide` only by reading the whole skill at a new SHA and replacing the vendored files. Do not auto-update.
+Update `editorial-methodology`, `blog-writing-guide`, or `frontend-design` only by reading the whole skill at a new SHA and replacing the vendored files. Do not auto-update.
