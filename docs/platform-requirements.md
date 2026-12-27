@@ -6,6 +6,6 @@ The custom domain is `slobodanbogdanovic.com`. `CNAME` holds that name. The live
 
 Later work adds no new dependencies and does not change `Gemfile`.
 
-`docs/`, `specs/`, and `AGENTS.md` stay out of the public Jekyll build. `_config.yml` already excludes those paths.
+`docs/`, `specs/`, `AGENTS.md`, and `README.md` stay out of the public Jekyll build. `_config.yml` already excludes those paths.
 
 Do not read or write `.env` files or secrets.

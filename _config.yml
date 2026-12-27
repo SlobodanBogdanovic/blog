@@ -7,6 +7,7 @@ plugins:
 # Keep repository workflow notes out of the public blog.
 exclude:
   - AGENTS.md
+  - README.md
   - docs
   - specs
 
